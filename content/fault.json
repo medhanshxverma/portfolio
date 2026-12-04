@@ -1,0 +1,96 @@
+{
+  "title": "Faultline",
+  "subtitle": "What happens to an accepted job when its worker dies just before committing the result?",
+  "category": "Distributed systems",
+  "stack": [
+    "Go",
+    "PostgreSQL",
+    "OpenTelemetry",
+    "Prometheus",
+    "Grafana",
+    "Jaeger"
+  ],
+  "metrics": [
+    {
+      "label": "Jobs completed in one scale trial",
+      "value": "50,000"
+    },
+    {
+      "label": "Throughput in that trial",
+      "value": "592.7 jobs/s"
+    },
+    {
+      "label": "Exit to replacement commit for job 1",
+      "value": "1.583 s"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Who owns a job?",
+      "body": "A Go API records each accepted job in PostgreSQL before acknowledging the caller. Retrying the same submission key and input returns the existing job. A scheduler persists its place in each workload. Independent Go workers claim eligible rows with SKIP LOCKED, so a busy row leaves other jobs available. Each claim starts a numbered attempt with a lease deadline."
+    },
+    {
+      "title": "Two attempts, one result",
+      "body": "Each worker runs its task outside the claim transaction. To finish, it locks the job and checks the current generation, state and deadline against database time. One transaction writes the result, closes the attempt and marks the job successful. If a lease expires, the scheduler makes the job eligible for another attempt or records a dead letter when the retry budget runs out."
+    },
+    {
+      "title": "A failure just before commit",
+      "body": "In the precommit recording, worker A had computed the answer to job 1. An observer held the job row and saw the worker waiting to write, with zero results stored. The supervisor terminated A. Worker B claimed the expired job and committed a result 1.583 seconds after A’s observed exit. A deliberate attempt to commit the older generation was rejected."
+    },
+    {
+      "title": "An idle slot between jobs",
+      "body": "Short tasks often finished between the worker’s 70 ms polling ticks. Waking a worker when a slot became free raised median throughput from 114.5 to 604.9 jobs/s in matched four-worker trials. With a partial admission index, the median reached 610.9 jobs/s. Median per-trial completion p95 fell from 1,015.5 to 157.2 ms across the original and final configurations."
+    },
+    {
+      "title": "Where waiting moved",
+      "body": "The admission check counts outstanding jobs. As completed rows accumulated, it scanned old history while other submitters waited for a lock. Indexing only active rows cut admission p95 from 37.9 to 4.5 ms in the 50,000-job comparison. The indexed run completed 50,000 jobs at 592.7 jobs/s. Faster admission put more work into the queue, increasing post-admission completion p95 from 109.1 to 168.0 ms."
+    },
+    {
+      "title": "Evidence and limits",
+      "body": "Ten failure scenarios admitted 297 jobs. The records show 287 successes, ten expected dead letters, zero outstanding jobs and zero duplicate committed results. OpenTelemetry spans, Jaeger traces and Prometheus metrics in Grafana complement the PostgreSQL history. A process exit can lose an unexported span. The local result survives in PostgreSQL. External effects, such as sending a message twice, require their own idempotency mechanism."
+    },
+    {
+      "title": "Run conditions and access",
+      "body": "The scale study used one Apple M5 and a single PostgreSQL primary. Eight submitters sent closed-loop waves of 128 short hash tasks. These trials leave sustained open-loop arrivals, failover and multi-host availability unmeasured. The live lab uses trusted workers and operator authorization. This portfolio reads a static event extract."
+    },
+    {
+      "title": "Project direction and implementation",
+      "body": "Medhansh specified the experiment conditions, integrity requirements, dataset priorities, interface references and publication limits. Codex implemented the lab and interface, ran the tests and experiments, and prepared the recordings and technical documentation. Published figures come from those archived runs."
+    }
+  ],
+  "chart": {
+    "title": "Throughput by worker count",
+    "unit": "jobs/s",
+    "rows": [
+      {
+        "label": "1 worker",
+        "value": 182.8
+      },
+      {
+        "label": "2 workers",
+        "value": 363.3
+      },
+      {
+        "label": "4 workers",
+        "value": 610.9
+      },
+      {
+        "label": "8 workers",
+        "value": 928.7
+      }
+    ],
+    "caption": "V2 medians of three 1,000-job trials per worker count. Each process had two execution slots on the same Apple M5."
+  },
+  "links": {
+    "repo": "https://github.com/medhanshxverma/faultline",
+    "demo": "https://medhanshxverma.github.io/faultline/",
+    "study": "https://github.com/medhanshxverma/faultline/blob/298490989d585e92d32c0ef76cd462587668792c/docs/v2_case_study.md",
+    "recording": "https://github.com/medhanshxverma/faultline/blob/298490989d585e92d32c0ef76cd462587668792c/experiments/v2-precommit.json",
+    "benchmark": "https://github.com/medhanshxverma/faultline/blob/298490989d585e92d32c0ef76cd462587668792c/docs/performance_v2.md"
+  },
+  "image": {
+    "src": "/images/faultline-control-room.png",
+    "alt": "Faultline’s recorded incident view showing the expired first lease for job 34.",
+    "caption": "The full Control Room follows job 34 through a separate worker-loss experiment."
+  }
+}

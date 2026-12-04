@@ -1,0 +1,115 @@
+{
+  "title": "PitchVision",
+  "subtitle": "Following a player through a moving camera",
+  "summary": "A football Film Room that lets you follow one tracked person from a video frame to a movement trail. Two labeled windows from the same university match show where the detector and tracker lose sight of players.",
+  "stack": [
+    "Python",
+    "OpenCV",
+    "YOLOv8",
+    "ByteTrack",
+    "BoT-SORT"
+  ],
+  "metrics": [
+    {
+      "value": "15",
+      "label": "processed sequences"
+    },
+    {
+      "value": "464 s",
+      "label": "combined footage"
+    },
+    {
+      "value": "3,100",
+      "label": "sampled frames"
+    },
+    {
+      "value": "25,263",
+      "label": "observed person boxes"
+    }
+  ],
+  "sections": [
+    {
+      "title": "From a frame to a track",
+      "body": "FFmpeg resamples each excerpt to a constant frame rate. OpenCV reads the frames, YOLOv8 detects people, and ByteTrack or BoT-SORT associates their boxes across time. Each saved observation carries a frame index, track ID and segment ID. Starting a new segment after a cut keeps unrelated scenes from sharing a trail."
+    },
+    {
+      "title": "One clock for the Film Room",
+      "body": "The prepared video and its observations share a timeline. On a 12 fps clip sampled every third frame, each observation represents a quarter of a second. Seeking the video selects the matching observation, box and map position. The public demo replays these saved results. New inference runs in the local Python application."
+    },
+    {
+      "title": "What the dots measure",
+      "body": "On the overhead sequence, four portable-goal posts define a local coordinate system. The bottom center of each person box estimates a foot position. Gaps in observations break a trail. The goalposts have no surveyed distances, so this view cannot give speeds in meters per second. On a moving camera, the viewer can fall back to image coordinates."
+    },
+    {
+      "title": "Finding the far-side players",
+      "body": "Resizing a panoramic frame shrinks distant players to a handful of pixels. Six overlapping crops give the detector a closer view. PitchVision returns the boxes to the original image coordinates, removes overlapping duplicates and runs association once per sampled frame."
+    },
+    {
+      "title": "Coverage and identity continuity",
+      "body": "On TeamTrack’s 28:00–28:30 window, both methods saw 150 sampled frames with 3,300 labeled player boxes. At an intersection-over-union threshold of 0.5, full-frame inference matched 183 boxes and tiled inference matched 1,378. Recall rose from 5.5% to 41.8%, while identity switches rose from 2 to 54. At 29:00–29:30 in the same match, full-frame inference had zero qualifying matches. Tiling found 610 and missed 2,690."
+    },
+    {
+      "title": "Where the comparison stops",
+      "body": "A three-thread CPU timed inference and association on the first 25 sampled frames of each window. Full-frame processing took 5.72 seconds across the two trials and tiling took 32.32 seconds. The recordings cover one university fixture, and each setting ran once per window. An occupancy hotspot can reflect a stationary person, a camera pan or uneven detection coverage. More boxes alone cannot establish tracking accuracy."
+    },
+    {
+      "title": "Validation and authorship",
+      "body": "The distribution with both provider samples installed recorded 44 passing Python tests, two historical-stock skips and 140 full-viewer browser assertions. The bundled SkillCorner-only installation recorded 139 browser assertions. Medhansh supplied the earlier Soccer Analysis & Visualization concept, historical description, goals and specifications. Codex implemented the reconstruction, chose footage and settings, ran experiments and drafted the tests and documentation. The original source and benchmark results were unavailable."
+    }
+  ],
+  "figures": [
+    {
+      "src": "/images/pitch-film-room.webp",
+      "alt": "A captured PitchVision Film Room session showing the Amsterdam match-night clip, a scrubber, the tactical lens and player spotlight controls.",
+      "caption": "The Film Room shows the original recording and tactical view on the same clock.",
+      "credit": "PitchVision composite, CC BY-SA 4.0. Ajax v Real Madrid 2019 footage by Real Madrid, CC BY 3.0. Converted to WebP.",
+      "sourceUrl": "https://github.com/medhanshxverma/pitchvision/blob/494831413a8e72f1d4bd2f3c9a796bf0b9362275/assets/screenshots/field/film-room.png"
+    },
+    {
+      "src": "/images/pitch-occupancy.png",
+      "alt": "A heatmap on an image-coordinate grid showing the density of recorded person footpoints in the Madrid sequence.",
+      "caption": "Each cell counts detections at a position in the Madrid camera frame. Camera motion and missed detections affect the pattern.",
+      "credit": "PitchVision chart using Real Madrid footage, CC BY 3.0. Reproduced unchanged.",
+      "sourceUrl": "https://github.com/medhanshxverma/pitchvision/blob/494831413a8e72f1d4bd2f3c9a796bf0b9362275/assets/evidence/madrid-occupancy.png"
+    }
+  ],
+  "links": [
+    {
+      "label": "Live Film Room",
+      "url": "https://medhanshxverma.github.io/pitchvision/"
+    },
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/medhanshxverma/pitchvision"
+    },
+    {
+      "label": "Field Edition release",
+      "url": "https://github.com/medhanshxverma/pitchvision/releases/tag/v2.0.0"
+    },
+    {
+      "label": "Benchmark CSV",
+      "url": "https://github.com/medhanshxverma/pitchvision/blob/494831413a8e72f1d4bd2f3c9a796bf0b9362275/docs/field/reference-results.csv"
+    },
+    {
+      "label": "Validation receipts",
+      "url": "https://github.com/medhanshxverma/pitchvision/blob/494831413a8e72f1d4bd2f3c9a796bf0b9362275/docs/publication/VERIFICATION.md"
+    },
+    {
+      "label": "Reconstruction history",
+      "url": "https://github.com/medhanshxverma/pitchvision/blob/494831413a8e72f1d4bd2f3c9a796bf0b9362275/docs/reconstruction_history.md"
+    },
+    {
+      "label": "Footage and data credits",
+      "url": "https://github.com/medhanshxverma/pitchvision/blob/494831413a8e72f1d4bd2f3c9a796bf0b9362275/THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "label": "Goal-window footage by Maximilian Schönherr",
+      "url": "https://commons.wikimedia.org/wiki/File:Amateurfu%C3%9Fball_Torschuss_von_oben.webm"
+    },
+    {
+      "label": "Goal-window and screenshot license",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "demoCredit": "Recorded tracking by PitchVision. Overhead footage by Maximilian Schönherr, CC BY-SA 4.0. This portfolio replays the 14-second muted excerpt and plots the published in-window footpoints."
+}

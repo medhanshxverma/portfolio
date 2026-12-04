@@ -1,0 +1,7 @@
+*.pdf binary
+*.woff2 binary
+*.mp4 binary
+*.png binary
+*.webp binary
+public/fonts/*OFL.txt -whitespace
+public/credits/teamtrack.txt -whitespace

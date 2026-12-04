@@ -1,0 +1,47 @@
+{
+  "name": "Medhansh Verma",
+  "intro": "I study computer science and economics at UVA. I build software, explore AI, and spend a fair amount of time thinking about cricket.",
+  "github": "https://github.com/medhanshxverma",
+  "linkedin": "https://www.linkedin.com/in/medhansh-verma-8b58622a7",
+  "medium": "https://medium.com/@medhanshv35",
+  "resume": "/resume/medhansh-verma.pdf",
+  "education": [
+    {"name":"University of Virginia","degree":"B.S. in Computer Science, Economics minor","period":"Expected May 2029","detail":"Charlottesville, Virginia"},
+    {"name":"Thomas Jefferson High School for Science and Technology","degree":"Jefferson Diploma","period":"August 2022 – June 2026","detail":"Quantum Information and Optics Lab"}
+  ],
+  "experience": [
+    {"organization":"George Mason University","role":"AI Research Intern & Team Lead","period":"April 2024 – August 2025","summary":"Built computer vision and language-model research prototypes at the Mason Living Innovation Lab with Tyrula LLC.","details":["Developed a research helpdesk agent for FDA policy questions. It paired question answering with sentiment detection to help prioritize requests.","Built and evaluated object-detection pipelines for autonomous vehicles and self-driving bicycles, then deployed them to Raspberry Pi hardware.","Designed an Azure AI recommendation workflow with controls around sensitive student data. This was an unpaid research internship."],"tools":["Python","OpenCV","Raspberry Pi","Azure AI"]},
+    {"organization":"Five to Flow","role":"Data Science Intern","period":"June – September 2025","summary":"Studied workplace wellness, burnout and health equity across more than 30 countries.","details":["Applied statistical and econometric models to examine relationships among workforce indicators.","Built Power BI dashboards and translated the findings into a white paper on resource allocation."],"tools":["Power BI","Statistical modeling","Econometrics"]},
+    {"organization":"Plateau Software Inc.","role":"GovTech Metrics & Finance Intern","period":"June – August 2024","summary":"Analyzed financial and federal-contract data and translated Figma prototypes into working web interfaces.","details":["Used Federal Reserve, M&A, RFP and contract data to build reusable indicators, check data quality and support market and cost analysis.","Built React interfaces for a web application that supported product research."],"tools":["Python","SQL","Power BI","DAX","React"]}
+  ],
+  "leadership": [
+    {"organization":"HackTJ","role":"Lead Organizer & Sponsorship Head","period":"2024 – 2026","summary":"Helped organize HackTJ 12.0 and 13.0. The 24-hour hackathon brought together more than 1,000 students. Secured over $30,000 in sponsorships and helped build the registration and judging software."},
+    {"organization":"Cricket for Cure","role":"Youth Volunteer Lead & Captain","period":"From August 2022","summary":"Coordinated more than 100 youth volunteers. Together, the organization raised over $77,000 for Alzheimer’s research and awareness. Built web workflows to recruit participants and organize teams."},
+    {"organization":"TJ Forensic Science Society","role":"President","period":"2023 – 2026","summary":"Led a group of more than 30 students, designed crime-scene simulations, organized digital-forensics and AI workshops, and mentored younger members."}
+  ],
+  "research": [
+    {"name":"Paani Problem Solvers","summary":"At HackTJ 10.0, the team built a website and a machine-learning model to assess water-source sustainability for marine species.","url":"https://www.linkedin.com/in/medhansh-verma-8b58622a7"},
+    {"name":"HiMCM mathematical modeling","summary":"Co-authored a study of dandelion spread. The team used a reaction-diffusion model to investigate how environmental conditions influence population growth and ecological interactions.","url":"https://www.linkedin.com/in/medhansh-verma-8b58622a7"},
+    {"name":"ARCLE","summary":"A team iOS project for exploring science in augmented reality. Its SwiftUI interface lets students place, rotate and scale 3D models, including a periodic table and an animal cell.","url":"https://github.com/medhanshxverma/ARCLE"}
+  ],
+  "awards":["USACO Gold Division","Third Place, MIT Informatics Tournament","AP Scholar with Distinction","National German Honor Society"],
+  "skills":[
+    {"name":"Python & OpenCV","context":"Object detection at George Mason and football tracking in PitchVision."},
+    {"name":"Raspberry Pi","context":"Edge deployment for vehicle and bicycle research at George Mason."},
+    {"name":"Azure AI","context":"Recommendation workflows at the Mason Living Innovation Lab."},
+    {"name":"Power BI & DAX","context":"Workforce wellness dashboards at Five to Flow and financial indicators at Plateau."},
+    {"name":"SQL","context":"Financial and government contracting datasets at Plateau."},
+    {"name":"React & JavaScript","context":"Figma-to-web interface development at Plateau."},
+    {"name":"Swift & ARKit","context":"Interactive classroom models in the ARCLE team project."},
+    {"name":"Go & PostgreSQL","context":"Worker leases and transactional commits in the AI-assisted Faultline lab."},
+    {"name":"YOLOv8","context":"Person detection in PitchVision’s football footage."}
+  ],
+  "notes":[
+    {"title":"I Didn’t Realize How Much Data I Was Sharing","date":"2026-02-03","url":"https://medium.com/@medhanshv35/i-didnt-realize-how-much-data-i-was-sharing-1081f58e8bba","summary":"How a single search can follow someone from a conversation to an ad.","tag":"Data privacy"},
+    {"title":"One Thing AI Can’t Learn from Cricket","date":"2025-11-08","url":"https://medium.com/@medhanshv35/one-thing-ai-cant-learn-from-cricket-6531e09eef26","summary":"What a close match reveals about the limits of a prediction.","tag":"Sport & AI"},
+    {"title":"When Numbers Lie: Lessons from Cricket to Code","date":"2025-10-03","url":"https://medium.com/@medhanshv35/when-numbers-lie-lessons-from-cricket-to-code-f673d9f9a3bd","summary":"How the choice of a metric shapes a judgment about fairness.","tag":"Data ethics"},
+    {"title":"AI Captain’s Narrative: Cricket to Code","date":"2025-08-11","url":"https://medium.com/@medhanshv35/ai-captains-narrative-cricket-to-code-06c02777471e","summary":"Adjusting a field and fitting a model both involve decisions with incomplete evidence.","tag":"Leadership"},
+    {"title":"Playing for Something Bigger Than a Trophy","date":"2025-05-26","url":"https://medium.com/@medhanshv35/playing-for-something-bigger-than-a-trophy-b220d7485ab1","summary":"A cricket tournament and the people its fundraising brings together.","tag":"Service"},
+    {"title":"When Cricket Taught Me Debugging","date":"2025-04-05","url":"https://medium.com/@medhanshv35/when-cricket-taught-me-debugging-21d9c71c0663","summary":"Reading what happened on the pitch as a way into troubleshooting code.","tag":"Coding"}
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "title": "Job 1 · Precommit failure",
+  "jobId": 1,
+  "source": "https://github.com/medhanshxverma/faultline/blob/298490989d585e92d32c0ef76cd462587668792c/experiments/v2-precommit.json",
+  "events": [
+    {
+      "id": 3,
+      "timestamp": "2026-12-02T22:21:45.538838Z",
+      "elapsedMs": 55.76,
+      "kind": "claimed",
+      "label": "First lease",
+      "detail": "Worker A claims job 1. PostgreSQL records generation 1 and its lease deadline.",
+      "worker": "worker-a",
+      "generation": 1
+    },
+    {
+      "id": 5,
+      "timestamp": "2026-12-02T22:21:45.907848Z",
+      "elapsedMs": 424.77,
+      "kind": "crashed",
+      "label": "Worker A exits",
+      "detail": "The task finished computing. The supervisor terminated worker A while its result transaction waited for a row lock.",
+      "worker": "worker-a",
+      "generation": 1
+    },
+    {
+      "id": 6,
+      "timestamp": "2026-12-02T22:21:47.049015Z",
+      "elapsedMs": 1565.937,
+      "kind": "expired",
+      "label": "Lease expires",
+      "detail": "The scheduler records the expired lease. Job 1 becomes eligible for a retry after its delay.",
+      "worker": "worker-a",
+      "generation": 1
+    },
+    {
+      "id": 7,
+      "timestamp": "2026-12-02T22:21:47.150523Z",
+      "elapsedMs": 1667.445,
+      "kind": "reassigned",
+      "label": "Job reassigned",
+      "detail": "Worker B acquires generation 2 and executes the same job.",
+      "worker": "worker-b",
+      "generation": 2
+    },
+    {
+      "id": 8,
+      "timestamp": "2026-12-02T22:21:47.491640Z",
+      "elapsedMs": 2008.562,
+      "kind": "completed",
+      "label": "Result committed",
+      "detail": "Worker B records success. Both attempts share one job ID and one stored result.",
+      "worker": "worker-b",
+      "generation": 2
+    },
+    {
+      "id": 10,
+      "timestamp": "2026-12-02T22:21:47.538054Z",
+      "elapsedMs": 2054.976,
+      "kind": "rejected",
+      "label": "Late write rejected",
+      "detail": "After settlement, a test probe submits a generation-1 completion. The database fence rejects it.",
+      "worker": "worker-a",
+      "generation": 1
+    }
+  ]
+}
