@@ -12,7 +12,7 @@ A personal portfolio for a UVA computer science undergraduate studying economics
 - **The Playground** opens on demand. Vision overlays recorded person boxes and trajectories on a 14-second clip. Systems replays the six precommit events. Algorithms runs BFS, DFS and Dijkstra on selectable endpoints and shows exploration order, paths and cost.
 - **Work** links the project case studies, research and internship timeline. Both studies connect software decisions to specific experiment records and limitations.
 - **About** covers education, competitive programming, leadership and cricket. The scoring calculator uses legal balls remaining.
-- **Notes** lists verified Medium writing from local Markdown. **Résumé** includes a print layout and a separately generated public PDF.
+- **Notes** lists verified Medium writing from local Markdown. **Résumé** includes a print layout and the owner-supplied PDF.
 - Use the visible search control or Cmd/Ctrl+K for local search. Theme and layout preferences stay in the browser.
 
 ## Run locally

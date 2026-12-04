@@ -12,6 +12,7 @@ const rows = [
       "Vision detections, worker recovery and BFS, DFS or Dijkstra graph search",
     path: "/#playground",
   },
+  { title: "Pocket carrom and pixel marquee", detail: "Play with the desk widgets", path: "/#desk" },
   ...routes.map((r) => ({
     title: r.title,
     detail: r.description,

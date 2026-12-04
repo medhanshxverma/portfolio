@@ -33,13 +33,13 @@ export default function Desk() {
     </div>
   );
   return (
-    <section className="desk">
+    <section className="desk" id="desk">
       <div className="sectionTools">
         <h2>
           Beyond the projects<span>.</span>
         </h2>
         <div className="filters" aria-label="Card filters">
-          {["All", "Work", "Personal", "Writing"].map((f) => (
+          {["All", "Work", "Personal", "Writing", "Play"].map((f) => (
             <button
               key={f}
               aria-pressed={filter === f}

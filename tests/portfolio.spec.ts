@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { routes, cardIds } from "../lib/site";
@@ -65,7 +67,12 @@ test("mobile navigation, theme and public résumé download", async ({
   await expect(page.locator("h1")).toHaveText("Medhansh Verma.");
   const downloaded = page.waitForEvent("download");
   await page.getByText("Download résumé PDF").click();
-  expect((await downloaded).suggestedFilename()).toBe("medhansh-verma.pdf");
+  const file = await downloaded;
+  expect(file.suggestedFilename()).toBe("medhansh-verma.pdf");
+  const bytes = await readFile((await file.path())!);
+  expect(createHash("sha256").update(bytes).digest("hex")).toBe(
+    "1e693ba0ccc7615d8f67c96053eb52b014aff0f103a9fdbcd5fde66e3eec1732",
+  );
 });
 test("palette finds articles, handles empty results and restores focus", async ({
   page,
@@ -331,4 +338,68 @@ test("optional footage seeks to the same observation", async ({ page }) => {
     .toBeCloseTo(111 / 8, 2);
   await page.getByLabel("Show trail").uncheck();
   await expect(page.getByLabel("Show trail")).not.toBeChecked();
+});
+
+test("playable desk toys respond to aiming, drawing and playback", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(page.locator(".tile")).toHaveCount(2);
+  const board = page.getByRole("button", { name: "Aim carrom striker" });
+  await board.scrollIntoViewIfNeeded();
+  const b = (await board.boundingBox())!;
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height * 0.72);
+  await page.mouse.down();
+  await page.mouse.move(
+    b.x + (b.width * 15) / 240,
+    b.y + (b.height * 15) / 160,
+    { steps: 12 },
+  );
+  await page.mouse.up();
+  await expect(page.locator(".toyFooter")).toContainText(
+    "1 pocketed / 1 shot",
+  );
+  await board.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".toyFooter")).toContainText("2 shots");
+  await page.getByRole("button", { name: "Reset carrom board" }).click();
+  await expect(page.locator(".toyFooter")).toContainText("0 shots");
+  const matrix = page.getByRole("button", {
+    name: "Draw on the pixel marquee",
+  });
+  await page.getByRole("button", { name: "Rose", exact: true }).click();
+  await matrix.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Space");
+  await expect(matrix.locator("rect").nth(1)).toHaveAttribute(
+    "fill",
+    "#ef94b0",
+  );
+  const m = (await matrix.boundingBox())!;
+  await page.mouse.move(m.x + m.width / 32, m.y + m.height / 14);
+  await page.mouse.down();
+  await page.mouse.move(m.x + (m.width * 9) / 32, m.y + m.height / 14, {
+    steps: 5,
+  });
+  await page.mouse.up();
+  await expect(matrix.locator("rect").nth(4)).toHaveAttribute(
+    "fill",
+    "#ef94b0",
+  );
+  await page.getByRole("button", { name: "Roll sign" }).click();
+  await expect(matrix).toBeDisabled();
+  await expect(matrix.locator("rect").first()).toHaveAttribute(
+    "fill",
+    "#2a3643",
+  );
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await expect(matrix).toBeEnabled();
+  await page.getByRole("button", { name: "Reset pixel marquee" }).click();
+  await expect(matrix.locator("rect").nth(1)).toHaveAttribute(
+    "fill",
+    "#2a3643",
+  );
 });

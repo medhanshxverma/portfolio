@@ -154,3 +154,20 @@ test("image-space observations align with the encoded clip and their source cloc
     );
   }
 });
+
+test("saved seven-card layouts gain both toys without losing order", () => {
+  const saved = [
+    "writing",
+    "journey",
+    "community",
+    "cricket",
+    "research",
+    "awards",
+    "ridge",
+  ];
+  assert.deepEqual(readOrder(JSON.stringify(saved)), [
+    ...saved,
+    "carrom",
+    "marquee",
+  ]);
+});

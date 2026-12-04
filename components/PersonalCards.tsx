@@ -15,6 +15,7 @@ import { Landscape } from "./Landscape";
 import profile from "@/content/profile.json";
 import { Medal } from "./Medal";
 import { Ball } from "./Ball";
+import { Carrom, PixelMarquee } from "./DeskToys";
 const stops = [
   {
     label: "TJHSST",
@@ -64,6 +65,8 @@ function Journey() {
   );
 }
 export const categories = {
+  carrom: "Play",
+  marquee: "Play",
   ridge: "Personal",
   awards: "Work",
   research: "Work",
@@ -73,6 +76,8 @@ export const categories = {
   writing: "Writing",
 } as const;
 export const names = {
+  carrom: "Pocket carrom",
+  marquee: "Pixel marquee",
   ridge: "Blue Ridge",
   awards: "Competitive programming",
   research: "Internship experience",
@@ -83,6 +88,10 @@ export const names = {
 };
 export function PersonalCard({ id }: { id: CardId }) {
   switch (id) {
+    case "carrom":
+      return <Carrom />;
+    case "marquee":
+      return <PixelMarquee />;
     case "ridge":
       return <Landscape />;
     case "awards":

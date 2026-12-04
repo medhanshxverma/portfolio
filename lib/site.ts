@@ -71,11 +71,21 @@ export const cardIds = [
   "community",
   "journey",
   "writing",
+  "carrom",
+  "marquee",
 ] as const;
 export type CardId = (typeof cardIds)[number];
 export function readOrder(raw: string | null): CardId[] {
   try {
     const saved = JSON.parse(raw || "null");
+    const legacy = cardIds.filter((id) => id !== "carrom" && id !== "marquee");
+    if (
+      Array.isArray(saved) &&
+      saved.length === legacy.length &&
+      legacy.every((id) => saved.includes(id))
+    ) {
+      return [...saved, "carrom", "marquee"];
+    }
     if (
       Array.isArray(saved) &&
       saved.length === cardIds.length &&

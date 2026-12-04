@@ -2959,3 +2959,34 @@ footer div {
     font-size: 11px;
   }
 }
+
+.tile.carrom, .tile.marquee {
+  grid-column: span 2;
+  gap: 10px;
+  padding: 20px clamp(16px, 2vw, 28px);
+}
+.tile.carrom { background: #f3e5ce; color: #493523; }
+.tile.marquee { background: #192738; color: #f3eada; }
+.toyTitle, .toyFooter, .matrixTools {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.tile .toyTitle h3 { margin: 0; }
+.toyIcon, .inkButton, .rollSign {
+  display: inline-flex; align-items: center; justify-content: center; background: transparent; color: inherit;
+}
+.toyIcon { border: 1px solid currentColor; border-radius: 50%; width: 32px; height: 32px; }
+.tile .toyHelp { color: inherit; margin: 0; font-size: 13px; }
+.toySurface { width: 100%; touch-action: none; user-select: none; padding: 0; display: block; background: transparent; border: 0; }
+.toySurface svg { display: block; width: 100%; height: auto; pointer-events: none; }
+.carromBoard { width: min(100%, 335px); margin: auto; cursor: crosshair; }
+.toyFooter { font: 12px var(--mono); flex-wrap: wrap; }
+.matrixBoard { background: #101924; padding: 0; border-radius: 6px; outline: 7px solid #101924; width: calc(100% - 14px); aspect-ratio: 16/7; margin: auto; cursor: crosshair; }
+.matrixBoard:focus-visible, .carromBoard:focus-visible { outline: 3px solid #ab6746; outline-offset: 4px; }
+.matrixTools > div { display: flex; gap: 2px; }
+.inkButton { width: 32px; height: 34px; border: 1px solid transparent; border-radius: 8px; }
+.inkButton[aria-pressed="true"] { border-color: #f3eada; }
+.inkButton i { width: 17px; height: 17px; border-radius: 50%; border: 1px solid #a7a8a3; }
+.rollSign { gap: 5px; border: 1px solid #93a3b1; border-radius: 18px; padding: 6px 11px; min-height: 34px; font-size: 13px; }
+.tile.arranging:is(.carrom,.marquee) { padding-bottom: 50px; }
+.arranging .toyTitle { padding-right: 40px; }
+@media(max-width:600px){.matrixTools button,.toyIcon{min-height:40px;min-width:38px}.tile.carrom,.tile.marquee{padding-inline:16px}}
