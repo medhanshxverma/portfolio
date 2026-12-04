@@ -1,3 +1,4 @@
+import OrderFlowCard from "@/components/OrderFlowCard";
 import briefs from "@/content/case-briefs.json";
 import Image from "next/image";
 import { FileDown, Code2, BookOpen } from "lucide-react";
@@ -236,13 +237,14 @@ export function Projects() {
       <Intro
         kicker="Work"
         title="Selected work."
-        desc="A football Film Room and a distributed job lab. Each includes a recorded demonstration, engineering decisions, measurements and source code."
+        desc="A football Film Room, a distributed job lab and an electronic exchange. Explore working demonstrations, engineering decisions, measurements and source code."
       />
       <WorkNav />
       <div className="workCards">
         <PitchPreview />
         <FaultCard />
       </div>
+      <OrderFlowCard />
       <div className="figGrid">
         <figure className="figure">
           <a href={url("/projects/pitchvision/")}>

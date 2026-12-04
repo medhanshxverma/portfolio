@@ -1,3 +1,4 @@
+import OrderFlowCard from "@/components/OrderFlowCard";
 import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { PitchPreview, FaultCard } from "@/components/ProjectPreviews";
@@ -33,6 +34,7 @@ export default function Home() {
         <PitchPreview />
         <FaultCard />
       </div>
+      <OrderFlowCard />
       <Playground />
       <Desk />
       <div className="homeFoot">
