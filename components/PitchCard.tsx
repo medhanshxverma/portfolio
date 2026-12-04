@@ -117,21 +117,28 @@ export default function PitchCard({
         <h2>
           <a href={url("/projects/pitchvision/")}>PitchVision</a>
         </h2>
-        <p>Football tracking with OpenCV.</p>
+        <p>
+          YOLOv8 detects players. Their tracks map movement and pitch occupancy.
+        </p>
+        <small className="projectFact">
+          15 processed sequences · Field Edition
+        </small>
         <div className="projectLinks">
           <a href={url("/projects/pitchvision/")}>Case study</a>
           <a href={demo} aria-label="PitchVision live demo">
             <ExternalLink />
+            Demo
           </a>
           <a href={repo} aria-label="PitchVision GitHub">
             <Code2 />
+            Source
           </a>
         </div>
       </div>
       <div className="film">
         <div className="instrumentCaption">
           <span className="signal" />
-          Film room
+          Recorded clip
           <label className="trackSelect">
             Track{" "}
             <select
@@ -151,7 +158,7 @@ export default function PitchCard({
         <svg
           viewBox="0 0 220 109"
           className="field"
-          preserveAspectRatio="none"
+          preserveAspectRatio="xMidYMid meet"
           role="img"
           aria-label={
             "Recorded portable-goal window at " +
@@ -234,6 +241,7 @@ export default function PitchCard({
             }}
           >
             {playing ? <Pause /> : <Play />}
+            <span>{playing ? "Pause" : "Play"}</span>
           </button>
           <input
             aria-label="Seek tracking sequence"

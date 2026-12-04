@@ -12,23 +12,26 @@ import {
 } from "lucide-react";
 import { CardId, url } from "@/lib/site";
 import { Landscape } from "./Landscape";
-import { SensorArt } from "./SensorArt";
+import profile from "@/content/profile.json";
 import { Medal } from "./Medal";
 import { Ball } from "./Ball";
 const stops = [
   {
     label: "TJHSST",
+    period: "2022–2026",
     caption: "Quantum Information and Optics Lab",
     url: "/about/#education",
   },
   {
     label: "GMU",
+    period: "2024–2025 · alongside school",
     caption: "Applied AI at Mason Living Innovation Lab",
-    url: "/experience/",
+    url: "/experience/#george-mason",
   },
   {
     label: "UVA",
-    caption: "Computer Science + Economics",
+    period: "Expected May 2029",
+    caption: "Computer Science · Economics minor",
     url: "/about/#education",
   },
 ];
@@ -54,6 +57,7 @@ function Journey() {
         ))}
       </div>
       <a className="journeyLink" aria-live="polite" href={url(stops[stop].url)}>
+        <span>{stops[stop].period}</span>
         {stops[stop].caption}
       </a>
     </>
@@ -71,7 +75,7 @@ export const categories = {
 export const names = {
   ridge: "Blue Ridge",
   awards: "Competitive programming",
-  research: "Applied AI",
+  research: "Internship experience",
   cricket: "Cricket",
   community: "HackTJ",
   journey: "My journey",
@@ -97,23 +101,27 @@ export function PersonalCard({ id }: { id: CardId }) {
             <br />
             <strong>Third place</strong>
           </p>
+          <a className="algorithmJump" href="#lab-algorithms">
+            Try a graph search
+          </a>
         </>
       );
     case "research":
       return (
         <>
-          <div className="eyebrow">
+          <h3 className="experienceHeading">
             <Microscope />
-            Research experience
-          </div>
-          <SensorArt />
-          <h3>
-            <a href={url("/experience/")}>Applied AI at George Mason</a>
+            Internship experience
           </h3>
-          <p>Computer vision, language models and edge inference.</p>
-          <div className="chips">
-            {["Python", "OpenCV", "Azure AI", "Raspberry Pi"].map((t) => (
-              <span key={t}>{t}</span>
+          <div className="experienceList">
+            {profile.experience.map((e) => (
+              <a key={e.id} href={url("/experience/#" + e.id)}>
+                <span>
+                  <strong>{e.organization}</strong>
+                  <small>{e.homeSummary}</small>
+                </span>
+                <time>{e.homeDates}</time>
+              </a>
             ))}
           </div>
         </>
@@ -128,6 +136,7 @@ export function PersonalCard({ id }: { id: CardId }) {
           <h3>
             <a href={url("/about/#cricket")}>Cricket.</a>
           </h3>
+          <span className="rotateHint">Drag to rotate</span>
           <Ball />
           <a className="cardFoot" href={url("/about/#cricket")}>
             Cricket for Cure
@@ -145,7 +154,9 @@ export function PersonalCard({ id }: { id: CardId }) {
           <h3>
             <a href={url("/about/#community")}>HackTJ</a>
           </h3>
-          <p>A 24-hour student hackathon.</p>
+          <p>
+            Sponsorships and judging software for a 24-hour student hackathon.
+          </p>
         </>
       );
     case "journey":
@@ -161,7 +172,10 @@ export function PersonalCard({ id }: { id: CardId }) {
           <h3>
             <a href={url("/notes/")}>Cricket to Code</a>
           </h3>
-          <p>Essays on sport, software and service.</p>
+          <p>Sport, software and service.</p>
+          <a className="writingSample" href={profile.notes[1].url}>
+            {profile.notes[1].title}
+          </a>
         </>
       );
   }

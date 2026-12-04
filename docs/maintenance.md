@@ -9,3 +9,9 @@
 7. Run lint, strict type checking, unit tests, the production build and the browser suite before pushing. The workflow publishes the tested export from main. GitHub Pages deployment history provides the build and release records.
 
 Public contact currently goes through LinkedIn and GitHub. Add an email or photograph only after the owner approves that item for publication. Dependent code and media retain their separate terms.
+
+## V2 homepage
+
+The campus stamp is the default hero illustration. To publish an approved portrait, place a metadata-stripped image under public/images and set its source path and descriptive alt text in lib/portrait.ts. The role IDs, short summaries and displayed years in content/profile.json also drive the homepage internship links.
+
+The Playground loads each experience when selected. Vision reads public/demos/vision-boxes.json, with the original detector image dimensions and frame clock. Keep its video and attribution synchronized. Systems reads the shared Faultline recording. The graph, its edge weights and traversal functions live in lib/traversal.ts. Case-study summaries and source links live in content/case-briefs.json.

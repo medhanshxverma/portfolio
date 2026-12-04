@@ -9,6 +9,7 @@ A personal portfolio for a UVA computer science undergraduate studying economics
 ## Explore
 
 - **Home** pairs the introduction with real project controls. Visitors can filter and rearrange personal cards using mouse, touch or keyboard.
+- **The Playground** opens on demand. Vision overlays recorded person boxes and trajectories on a 14-second clip. Systems replays the six precommit events. Algorithms runs BFS, DFS and Dijkstra on selectable endpoints and shows exploration order, paths and cost.
 - **Work** links the project case studies, research and internship timeline. Both studies connect software decisions to specific experiment records and limitations.
 - **About** covers education, competitive programming, leadership and cricket. The scoring calculator uses legal balls remaining.
 - **Notes** lists verified Medium writing from local Markdown. **Résumé** includes a print layout and a separately generated public PDF.
@@ -52,7 +53,7 @@ npm run build
 npm run test:browser
 ```
 
-The browser suite starts its own local static server when needed. Keep the same base-path setting for build, preview and tests. Automated checks cover both themes, five viewport widths, axe scans, navigation, search focus, drag persistence, the public PDF, error handling and both project recordings. [Measured results and conditions](docs/verification.md).
+The browser suite starts its own local static server when needed. Keep the same base-path setting for build, preview and tests. Automated checks cover both themes, five viewport widths, axe scans, navigation, search focus, drag persistence, the public PDF, error handling and both project recordings. [V2 verification](docs/v2-verification.md) · [First release verification](docs/verification.md).
 
 ## Architecture
 

@@ -31,14 +31,21 @@ export default function FaultCard({ full = false }: { full?: boolean }) {
         <h2>
           <a href={url("/projects/faultline/")}>Faultline</a>
         </h2>
-        <p>A Go job queue under pressure.</p>
+        <p>
+          Concurrent Go workers recover expired jobs using PostgreSQL leases.
+        </p>
+        <small className="projectFact">
+          50,000 jobs completed · one scale trial
+        </small>
         <div className="projectLinks">
           <a href={url("/projects/faultline/")}>Case study</a>
           <a href={fault.links.demo} aria-label="Faultline live demo">
             <ExternalLink />
+            Demo
           </a>
           <a href={fault.links.repo} aria-label="Faultline GitHub">
             <Code2 />
+            Source
           </a>
         </div>
       </div>
@@ -88,6 +95,7 @@ export default function FaultCard({ full = false }: { full?: boolean }) {
         >
           {step === 5 ? <RotateCcw /> : <StepForward />}
           <span aria-live="polite">{e.label}</span>
+          <b className="stepCue">{step === 5 ? "Reset" : "Next"}</b>
           <small>
             {step + 1} / {replay.events.length}
           </small>

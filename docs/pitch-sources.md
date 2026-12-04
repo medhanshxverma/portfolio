@@ -8,6 +8,7 @@ The audit used public main revision `494831413a8e72f1d4bd2f3c9a796bf0b9362275`, 
 | --- | --- | --- |
 | `public/demos/two-goals.mp4` | `site/overhead.mp4` | Maximilian Schönherr, *Amateurfußball Torschuss von oben.webm*. PitchVision excerpted, muted, resized and sampled the recording. The portfolio preserves the exact MP4 bytes. CC BY-SA 4.0. |
 | `public/demos/pitch.json` | `site/observations.js` | PitchVision saved observations on the same overhead recording by Maximilian Schönherr. The portfolio extracts normalized positions inside the recorded goal window and rounds to five decimal places. The annotated presentation retains CC BY-SA 4.0. |
+| `public/demos/vision-boxes.json` | `site/observations.js` | Recorded image-space detections from PitchVision on Maximilian Schönherr’s overhead recording. Repackaged by frame, converted box corners to an origin and size, rounded to 0.01 source pixels and retained the kit-color estimate and detector score. The annotated presentation retains CC BY-SA 4.0. |
 | `public/images/pitch-film-room.webp` | `assets/screenshots/field/film-room.png` | PitchVision Field Edition screenshot composite, CC BY-SA 4.0. Recorded film frame from *Ajax v Real Madrid 2019* by Real Madrid, CC BY 3.0. Portfolio converted the 1440×900 PNG to WebP. |
 | `public/images/pitch-occupancy.png` | `assets/evidence/madrid-occupancy.png` | PitchVision image-space occupancy chart derived from *Ajax v Real Madrid 2019* by Real Madrid, CC BY 3.0. The portfolio preserves the original chart. |
 | `public/credits/teamtrack.txt` | `data/teamtrack/LICENSE.txt` | MIT notice for Atom Scott and the TeamTrack authors. The case study cites the benchmark. The portfolio contains no TeamTrack video or reference identity files. |
@@ -26,6 +27,14 @@ Read the saved JSON following the assignment in `site/observations.js`. Each row
 | Overhead video | `72d3905dcb518646c398c00c65d15f22e634d1a815c1129d4202cf70b8dd3e36` |
 | Film Room PNG | `f7a6a8c1ba452f2d9842fc05094c754fdbaabb3312a883c8426834fdad3c4532` |
 | Occupancy plot | `56458e7d71e9a3f1d8cf03155fdafdc2ac17d4cfaab1d264dced96d67e93e27d` |
+
+## Reproduce the Vision overlay
+
+The same saved observations supply all 686 image-space boxes and 38 segment-qualified track IDs. A box can remain visible in the video while its projected footpoint falls outside the goal window. Keep every original frame/track pair for the Vision view. For each row, take the left and top edges as `x` and `y`, and subtract the left/top edges from the right/bottom edges to get `w` and `h`. Round those four values to two decimal places, preserve the source ID and kit-color class, and round detector confidence to four decimal places. A and B are estimated kit-color groups. Unknown is a retained classifier result. The viewer cannot infer a player’s real identity from these labels. [Export schema and footage encoding](https://github.com/medhanshxverma/pitchvision/blob/494831413a8e72f1d4bd2f3c9a796bf0b9362275/scripts/build_preview.py)
+
+The detection canvas uses the original 1280 × 720 coordinate system. The published H.264 clip is a 960 × 540 resize of the same 16:9 image. Scale the overlay and video together inside one rectangle. A viewBox of `0 0 1280 720` handles the conversion. Letterboxing or cropping must affect both layers identically. Select the nearest preceding sample with `min(111, floor(mediaTime × 8))`. An empty set of observations at any time should remain empty.
+
+The asset audit parsed the MP4’s H.264 sample description, track display size, media timescale, sample count and timing tables, presentation offsets and edit list. After applying the edit-list offset, all 112 presentation times exactly matched samples at 1/8-second intervals, beginning at 0 and ending at 13.875 seconds. Source and served MP4 bytes matched. Re-reading the exported JSON reproduced all 686 frame/ID keys, all kit classes, and all four rectangle edges to within 0.01 source pixels. This validates the transfer and synchronization of the model observations. The independent identity and recall evaluation uses different recordings from TeamTrack.
 
 ## Measurement ledger
 

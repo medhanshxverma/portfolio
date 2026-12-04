@@ -1,0 +1,30 @@
+{
+  "pitchvision": {
+    "problem": "A far-side footballer can shrink to a few pixels when a wide shot is resized. Can a detector pick up more of those players and still follow the same person between frames?",
+    "architecture": [
+      "Sample video on a fixed clock",
+      "Detect people in six overlapping crops",
+      "Merge boxes and associate tracks",
+      "Replay observations alongside the video"
+    ],
+    "result": "In one 30-second TeamTrack window, tiling raised recall from 5.5% to 41.8%. The detector matched 1,378 of 3,300 labeled player boxes, up from 183.",
+    "limitation": "Identity switches rose from 2 to 54 in that window. Both benchmark clips came from the same university match.",
+    "contribution": "Medhansh supplied the earlier soccer-analysis concept and specified the reconstruction. Codex built the pipeline and Film Room, selected footage and ran the benchmarks.",
+    "evidenceUrl": "https://github.com/medhanshxverma/pitchvision/blob/494831413a8e72f1d4bd2f3c9a796bf0b9362275/docs/field/reference-results.csv",
+    "evidenceLabel": "Inspect the four benchmark runs"
+  },
+  "faultline": {
+    "problem": "A worker finishes computing and dies before it saves the answer. How can another worker finish the job safely if the original worker later tries to write?",
+    "architecture": [
+      "Commit the job before acknowledging it",
+      "Claim it with a time-limited lease",
+      "Reassign expired work with a new generation",
+      "Check the generation before committing the result"
+    ],
+    "result": "In the recorded failure, worker B committed job 1’s result 1.583 seconds after worker A’s observed exit. Two attempts produced one stored result. A later write using A’s generation was rejected.",
+    "limitation": "The experiment used one PostgreSQL primary. The single-result guarantee covers that database. A task that calls an external service needs its own protection against duplicate effects.",
+    "contribution": "Medhansh specified the failure conditions, integrity requirements and evidence needed. Codex implemented the lab, ran the experiments and prepared the recordings.",
+    "evidenceUrl": "https://github.com/medhanshxverma/faultline/blob/298490989d585e92d32c0ef76cd462587668792c/experiments/v2-precommit.json",
+    "evidenceLabel": "Inspect job 1’s recorded events"
+  }
+}

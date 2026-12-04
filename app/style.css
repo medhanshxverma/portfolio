@@ -2052,3 +2052,910 @@ footer div {
 .arranging .ridgeTime {
   bottom: 43px;
 }
+
+/* The campus print can be replaced by an approved portrait. */
+.heroStamp {
+  position: absolute;
+  right: 6%;
+  top: 8%;
+  width: clamp(94px, 10vw, 145px);
+  aspect-ratio: 1.12;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: #975931;
+  background: #f4e6ce;
+  border: 2px dotted #b69874;
+  outline: 5px solid #f3e7d3;
+  box-shadow: 2px 5px 10px #51402b20;
+  transform: rotate(7deg);
+  pointer-events: none;
+}
+.heroStamp:before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #bda585;
+}
+.heroStamp .rotunda {
+  position: static;
+  max-width: none;
+  width: 87%;
+  margin: auto;
+  transform: none;
+  opacity: 1;
+  z-index: 0;
+  color: inherit;
+}
+.heroStamp span {
+  font: 9px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 0 7px;
+}
+.heroStamp.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.heroSignoff {
+  display: grid;
+  gap: 10px;
+}
+.internshipLink {
+  font-size: 13px;
+  color: var(--quiet);
+  text-decoration-color: var(--copper);
+}
+.hello p {
+  max-width: 440px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.pageKicker > a {
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.heroGrid {
+  grid-template-columns: 1fr 1.08fr;
+  grid-template-rows: repeat(2, minmax(206px, auto));
+}
+.heroGrid > .projectCard {
+  grid-template-columns: 1.03fr 1fr;
+  gap: 20px;
+  padding: 20px 22px;
+}
+.heroGrid .projectCard h2 {
+  margin: 8px 0 7px;
+  font-size: clamp(35px, 3.15vw, 47px);
+}
+.heroGrid .projText p {
+  font-size: 14px;
+  max-width: 30ch;
+}
+.projectFact {
+  display: block;
+  font: 11px/1.4 var(--mono);
+  color: var(--accent);
+  margin-top: 8px;
+}
+.projectLinks {
+  gap: 8px;
+  padding-top: 9px;
+  flex-wrap: wrap;
+}
+.projectLinks a {
+  gap: 4px;
+  min-height: 30px;
+}
+.projectLinks a:not(:first-child) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.projectLinks svg {
+  width: 13px;
+  height: 13px;
+}
+.filmTransport button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+}
+.filmTransport button span,
+.stepCue {
+  font:
+    600 11px "DM Sans",
+    sans-serif;
+}
+.stepCue {
+  margin-left: auto;
+}
+.replayBar small {
+  margin-left: 3px;
+}
+.replayBar {
+  min-height: 34px;
+}
+.filmTransport input[type="range"] {
+  height: 24px;
+}
+.film .field {
+  height: 106px;
+}
+.instrumentCaption,
+.trackSelect select {
+  font-size: 11px;
+}
+.machine .diagram {
+  height: 106px;
+}
+.playground {
+  margin: 18px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--paper);
+  overflow: hidden;
+  scroll-margin-top: 20px;
+}
+.labCover {
+  padding: 19px 22px;
+  display: grid;
+  grid-template-columns: minmax(230px, 0.8fr) 1.65fr;
+  align-items: center;
+  gap: 20px;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--ink) 11%, transparent) 0.7px,
+    transparent 0.7px
+  );
+  background-size: 9px 9px;
+}
+.labHeading h2 {
+  font: 550 clamp(27px, 2.6vw, 39px) / 1.08 var(--display);
+  letter-spacing: -0.065em;
+}
+.labHeading h2 span {
+  color: var(--copper);
+}
+.labHeading p {
+  font-size: 14px;
+  color: var(--quiet);
+  margin-top: 6px;
+}
+.labChoices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.labChoices button {
+  min-height: 68px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+}
+.labChoices strong,
+.labChoices small {
+  display: block;
+}
+.labChoices strong {
+  font-size: 16px;
+}
+.labChoices small {
+  font-size: 12px;
+  color: var(--quiet);
+}
+.labChoices .modeIcon {
+  height: 29px;
+  width: 29px;
+  color: var(--copper);
+  flex: none;
+}
+.labChoices button > svg:last-child {
+  margin-left: auto;
+  flex: none;
+}
+.labChoices button:is(:hover, [aria-expanded="true"]) {
+  border-color: var(--copper);
+  background: color-mix(in srgb, var(--paper) 93%, var(--copper));
+}
+#labWorkspace:not([hidden]) {
+  border-top: 1px solid var(--line);
+  padding: 20px;
+}
+.labContent {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 42px);
+  align-items: center;
+}
+.labPanel h3 {
+  font: 540 28px/1.12 var(--display);
+  letter-spacing: -0.04em;
+  margin: 6px 0;
+}
+.labPanel p {
+  font-size: 15px;
+  color: var(--quiet);
+}
+.labFields,
+.labActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.labFields label {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.labFields select,
+.labActions button,
+.visionTransport button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 4px 8px;
+  min-height: 36px;
+}
+.labActions button {
+  font-size: 14px;
+  font-weight: 600;
+}
+.labActions button:disabled {
+  opacity: 0.5;
+}
+.labPanel .labReadout,
+.visionTransport span {
+  font: 12px/1.6 var(--mono);
+  margin: 10px 0;
+}
+.labPanel a,
+.labPanel summary,
+.labPanel li {
+  font-size: 13px;
+}
+.labPanel summary {
+  cursor: pointer;
+}
+.labVisual {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.graph {
+  background: var(--bg);
+  text-align: center;
+}
+.graph svg {
+  width: 100%;
+  max-height: 212px;
+}
+.graph line {
+  stroke: var(--quiet);
+  stroke-width: 1.6;
+}
+.graph text {
+  text-anchor: middle;
+  fill: var(--ink);
+  font: 12px var(--mono);
+  stroke: var(--bg);
+  stroke-width: 5;
+  paint-order: stroke;
+}
+.graphNode circle {
+  fill: var(--paper);
+  stroke: var(--quiet);
+  stroke-width: 2;
+}
+.graphNode text {
+  stroke: none;
+}
+.graphNode.visited circle {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.graphNode.visited text {
+  fill: var(--paper);
+}
+.graph g.onPath line,
+.graphNode.onPath circle {
+  stroke: var(--copper);
+  stroke-width: 3.5;
+}
+.graph p,
+.tapeTitle {
+  font: 12px var(--mono);
+  padding: 6px 10px;
+}
+.graph p {
+  color: var(--quiet);
+}
+.tapeTitle {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.eventTape {
+  padding: 6px 10px;
+  background: var(--bg);
+}
+.eventTape button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-size: 14px;
+  min-height: 33px;
+  border-radius: 5px;
+}
+.eventTape button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.eventTape time {
+  font: 12px var(--mono);
+}
+.eventTape i {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.videoPlate {
+  aspect-ratio: 16/9;
+  position: relative;
+  background: #173a2a;
+}
+.videoPlate svg,
+.videoPlate video {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.videoPlate svg {
+  pointer-events: none;
+}
+.visionTransport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px;
+}
+.visionTransport button {
+  font-size: 13px;
+}
+.visionTransport input {
+  min-width: 20px;
+  flex: 1;
+  accent-color: var(--copper);
+}
+.tile .experienceHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 560 23px/1.1 var(--display);
+  letter-spacing: -0.045em;
+  margin: 0 0 5px;
+}
+.experienceHeading svg {
+  width: 18px;
+  height: 18px;
+  color: var(--copper);
+}
+.experienceList {
+  width: 100%;
+}
+.experienceList a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-decoration: none;
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+}
+.experienceList a:hover strong {
+  text-decoration: underline;
+}
+.experienceList strong {
+  display: block;
+  font-size: 14px;
+}
+.experienceList small {
+  display: block;
+  font-size: 12px;
+  color: var(--quiet);
+}
+.experienceList time {
+  font: 11px var(--mono);
+  color: var(--quiet);
+}
+.tile.research {
+  padding-block: 15px;
+}
+.rotateHint {
+  font: 12px var(--mono);
+  color: #e0e5d0;
+}
+.journeyLink span {
+  display: block;
+  text-decoration: none;
+  font: 11px var(--mono);
+  margin: 3px 0;
+  color: var(--quiet);
+}
+.caseDigest {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  margin: 18px 0 22px;
+  padding: 22px;
+  border-block: 1px solid var(--line);
+}
+.caseDigest h2 {
+  font: 550 24px var(--display);
+  letter-spacing: -0.04em;
+  margin-bottom: 8px;
+}
+.caseDigest p {
+  color: var(--quiet);
+  font-size: 15px;
+}
+.caseDigest a {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.pipeline {
+  padding-left: 24px;
+}
+.pipeline li::marker {
+  font-family: var(--mono);
+  color: var(--copper);
+}
+@media (max-width: 1100px) {
+  .labCover {
+    grid-template-columns: 0.78fr 1.7fr;
+    gap: 12px;
+  }
+  .labChoices button {
+    padding: 9px;
+    gap: 6px;
+  }
+  .labChoices .modeIcon {
+    width: 22px;
+    height: 22px;
+  }
+  .heroGrid > .projectCard {
+    gap: 10px;
+    padding: 17px;
+  }
+  .projectLinks {
+    gap: 5px;
+  }
+  .projectLinks a {
+    font-size: 12px;
+  }
+  .heroStamp {
+    width: 88px;
+    top: 58px;
+  }
+  .hello p {
+    max-width: 370px;
+  }
+}
+@media (max-width: 850px) {
+  .heroGrid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .heroGrid > .projectCard {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .heroGrid .projText {
+    display: flex;
+    align-items: flex-start;
+  }
+  .heroGrid .projText p {
+    max-width: none;
+  }
+  .heroGrid .projectLinks a:not(:first-child) {
+    display: inline-flex;
+  }
+  .heroGrid .projectLinks {
+    padding-top: 7px;
+    margin-top: auto;
+  }
+  .hero .hello p {
+    padding: 7px 0;
+  }
+  .heroStamp {
+    top: 15px;
+    right: 5%;
+    width: 75px;
+  }
+  .heroSignoff {
+    grid-column: 1/-1;
+    gap: 6px;
+  }
+  .heroGrid .film,
+  .heroGrid .machine {
+    margin-top: auto;
+  }
+  .labCover {
+    grid-template-columns: 1fr;
+  }
+  .labChoices button {
+    min-height: 54px;
+  }
+  .caseDigest {
+    gap: 16px;
+  }
+  .labContent {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero {
+    gap: 16px;
+    padding: 22px;
+  }
+  .hero .school {
+    max-width: calc(100% - 50px);
+  }
+  .school .seal {
+    width: 34px;
+    height: 34px;
+    flex: none;
+  }
+  .school span {
+    font-size: 11px;
+  }
+  .hello h1 {
+    font-size: clamp(52px, 13vw, 72px);
+  }
+  .hero .hello p {
+    font-size: 15px;
+    padding: 0;
+    margin-top: 12px;
+  }
+  .heroStamp {
+    width: 56px;
+    right: 16px;
+    top: 20px;
+    outline-width: 3px;
+  }
+  .heroStamp span {
+    display: none;
+  }
+  .heroSignoff {
+    width: 100%;
+    gap: 8px;
+  }
+  .heroGrid > .projectCard,
+  .workCards > .projectCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    padding: 18px;
+  }
+  .heroGrid .projText,
+  .workCards .projText {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+  }
+  .heroGrid .projText h2,
+  .workCards .projText h2 {
+    font-size: 35px;
+    margin: 6px 0;
+  }
+  .heroGrid .projText p,
+  .workCards .projText p {
+    font-size: 14px;
+    max-width: 100%;
+  }
+  .heroGrid .projectLinks,
+  .workCards .projectLinks {
+    grid-column: 1/-1;
+    grid-row: auto;
+    margin: 2px 0 -5px;
+    padding-top: 3px;
+    gap: 12px;
+  }
+  .projectLinks a {
+    min-height: 36px;
+  }
+  .projectFact {
+    font-size: 11px;
+    margin-top: 5px;
+  }
+  .heroGrid .film,
+  .heroGrid .machine {
+    width: 100%;
+  }
+  .heroGrid .field,
+  .heroGrid .diagram {
+    height: 95px;
+  }
+  .projectCard .instrumentCaption,
+  .trackSelect select,
+  .workers span,
+  .diagram .queue {
+    font-size: 11px;
+  }
+  .trackSelect {
+    font-size: 10px;
+  }
+  .trackSelect select {
+    min-height: 32px;
+    max-width: none;
+  }
+  .projectCard .filmTransport button,
+  .projectCard .replayBar {
+    min-height: 38px;
+  }
+  .replayBar span,
+  .filmTransport button span,
+  .stepCue {
+    font-size: 12px;
+  }
+  .replayBar small,
+  .filmTransport > span {
+    font-size: 11px;
+  }
+  .labCover {
+    padding: 16px;
+    gap: 14px;
+  }
+  .labHeading h2 {
+    font-size: 30px;
+  }
+  .labChoices {
+    gap: 6px;
+  }
+  .labChoices button {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px;
+    position: relative;
+  }
+  .labChoices strong {
+    font-size: 13px;
+  }
+  .labChoices small {
+    font-size: 11px;
+  }
+  .labChoices button > svg:last-child {
+    position: absolute;
+    top: 8px;
+    right: 6px;
+    width: 11px;
+  }
+  .labChoices .modeIcon {
+    width: 20px;
+    height: 20px;
+  }
+  #labWorkspace:not([hidden]) {
+    padding: 13px;
+  }
+  .labContent,
+  .caseDigest {
+    grid-template-columns: 1fr;
+  }
+  .labFields {
+    gap: 9px;
+  }
+  .labPanel h3 {
+    font-size: 24px;
+  }
+  .labActions button,
+  .labFields select,
+  .visionTransport button,
+  .eventTape button {
+    min-height: 40px;
+  }
+  .caseDigest {
+    padding: 16px;
+  }
+  .tile.research {
+    padding-inline: 16px;
+  }
+  .tile .experienceHeading {
+    font-size: 22px;
+  }
+  .cricket .rotateHint {
+    font-size: 10px;
+  }
+  .tile.cricket .ball {
+    width: 43%;
+    bottom: 25px;
+    right: 2px;
+  }
+  .tile.cricket .cardFoot {
+    margin-top: auto;
+    max-width: 60%;
+    line-height: 1.25;
+  }
+  .stops button {
+    min-height: 37px;
+  }
+  .journeyLink span {
+    font-size: 10px;
+  }
+  .sectionTools h2 {
+    font-size: 24px;
+  }
+  .pageKicker > a {
+    font-size: 11px;
+  }
+  .labReadout {
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .labChoices button,
+  .projectLinks a,
+  .experienceList strong {
+    transition:
+      background 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+  }
+}
+.coverArt {
+  width: clamp(39px, 4.1vw, 58px);
+  flex: none;
+  height: auto;
+  padding: 3px;
+  border-radius: 5px;
+}
+.artVision {
+  background: #e4ecdb;
+  color: #365c43;
+}
+.artSystems {
+  background: #e4e9ea;
+  color: #354952;
+}
+.artAlgorithms {
+  background: #f3e2ce;
+  color: #955b34;
+}
+.artAlgorithms circle {
+  fill: #f6eadb;
+}
+.labChoices button {
+  gap: 8px;
+  padding: 10px;
+}
+.algorithmJump,
+.writingSample {
+  font-size: 12px;
+  font-weight: 550;
+  margin-top: 10px;
+  text-decoration-thickness: 1px;
+}
+.writingSample {
+  max-width: 95%;
+  line-height: 1.4;
+}
+@media (max-width: 1100px) and (min-width: 851px) {
+  .labCover {
+    grid-template-columns: 1fr 2.45fr;
+  }
+  .labChoices button {
+    gap: 5px;
+    padding: 8px;
+  }
+  .coverArt {
+    width: 36px;
+  }
+  .labChoices small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 620px) {
+  .coverArt {
+    width: 50px;
+  }
+  .labChoices button {
+    padding: 8px;
+  }
+  .tile.cricket {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(40px, 0.7fr);
+    grid-template-rows: auto minmax(48px, 1fr) auto auto;
+    align-items: center;
+    gap: 3px;
+  }
+  .cricket .eyebrow,
+  .cricket .rotateHint,
+  .tile.cricket .cardFoot {
+    grid-column: 1/-1;
+  }
+  .tile.cricket h3 {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 3px 0;
+    font-size: clamp(19px, 5.8vw, 28px);
+  }
+  .tile.cricket .ball {
+    width: 100%;
+    max-width: 80px;
+    grid-column: 2;
+    grid-row: 2;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-self: center;
+    justify-self: end;
+  }
+  .tile.cricket .cardFoot {
+    max-width: 100%;
+    margin: 0;
+  }
+  .tile.cricket.arranging {
+    padding-bottom: 45px;
+  }
+  .writingSample {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 370px) {
+  .topTools kbd {
+    display: none;
+  }
+  .topTools .searchButton {
+    width: 38px;
+  }
+  .pageKicker {
+    gap: 10px;
+  }
+  .pageKicker > span {
+    font-size: 9px;
+  }
+  .pageKicker i {
+    width: 10px;
+  }
+  .pageKicker > a {
+    font-size: 10px;
+  }
+  .hero .school {
+    max-width: 100%;
+  }
+  .heroStamp {
+    top: 79px;
+    right: 18px;
+    width: 42px;
+  }
+  .heroSignoff .socials {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .heroSignoff .button {
+    min-height: 38px;
+  }
+  .hero .school span {
+    font-size: 11px;
+  }
+}

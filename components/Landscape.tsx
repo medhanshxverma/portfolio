@@ -56,8 +56,8 @@ export function Landscape() {
               fill="#e9e4c8"
             />
           ))}
-        <circle cx="375" cy="75" r="21" fill={night ? "#ebdcb0" : "#f4c282"} />
-        {night && <circle cx="385" cy="67" r="20" fill="#354a62" />}
+        <circle cx="337" cy="75" r="21" fill={night ? "#ebdcb0" : "#f4c282"} />
+        {night && <circle cx="347" cy="67" r="20" fill="#354a62" />}
         {["#85869b", "#6c7e91", "#536d81", "#385468", "#263e50"].map(
           (fill, i) => (
             <path key={fill} fill={fill} d={ridge(i)} />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { PitchPreview, FaultCard } from "@/components/ProjectPreviews";
+import Playground from "@/components/playground/Playground";
 import Desk from "@/components/Desk";
 import { origin, url } from "@/lib/site";
 import p from "@/content/profile.json";
@@ -25,13 +26,14 @@ export default function Home() {
           <i />
           Personal portfolio
         </span>
-        <span>Charlottesville, Virginia</span>
+        <a href="#playground">Explore the Playground</a>
       </div>
       <div className="heroGrid">
         <Hero />
         <PitchPreview />
         <FaultCard />
       </div>
+      <Playground />
       <Desk />
       <div className="homeFoot">
         <span>Explore the full portfolio</span>

@@ -6,6 +6,12 @@ import profile from "@/content/profile.json";
 import { routes, url } from "@/lib/site";
 import { switchTheme } from "./Header";
 const rows = [
+  {
+    title: "The Playground",
+    detail:
+      "Vision detections, worker recovery and BFS, DFS or Dijkstra graph search",
+    path: "/#playground",
+  },
   ...routes.map((r) => ({
     title: r.title,
     detail: r.description,

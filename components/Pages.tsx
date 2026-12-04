@@ -1,3 +1,4 @@
+import briefs from "@/content/case-briefs.json";
 import Image from "next/image";
 import { FileDown, Code2, BookOpen } from "lucide-react";
 import { origin, url } from "@/lib/site";
@@ -148,7 +149,7 @@ export function Experience() {
       <div className="innerLayout">
         <div>
           {p.experience.map((e) => (
-            <article className="sheet" key={e.organization}>
+            <article className="sheet" key={e.organization} id={e.id}>
               <span className="infoTag">{e.period}</span>
               <h2>{e.organization}</h2>
               <h3>{e.role}</h3>
@@ -275,6 +276,7 @@ export function Projects() {
 }
 export function CaseStudy({ isPitch }: { isPitch: boolean }) {
   const d = isPitch ? pitch : fault;
+  const brief = isPitch ? briefs.pitchvision : briefs.faultline;
   const links = isPitch
     ? pitch.links
     : [
@@ -302,7 +304,7 @@ export function CaseStudy({ isPitch }: { isPitch: boolean }) {
       <Intro
         kicker="Engineering case study"
         title={d.title + "."}
-        desc={isPitch ? pitch.summary : fault.subtitle}
+        desc={brief.problem}
       >
         {links.slice(0, 2).map((l, i) => (
           <a
@@ -316,6 +318,19 @@ export function CaseStudy({ isPitch }: { isPitch: boolean }) {
         ))}
       </Intro>
       <WorkNav />
+      <div className="caseDigest">
+        <div>
+          <h2>What the experiment showed</h2>
+          <p>
+            {brief.result} {brief.limitation}
+          </p>
+          <a href={brief.evidenceUrl}>{brief.evidenceLabel}</a>
+        </div>
+        <div>
+          <h2>Who built what</h2>
+          <p>{brief.contribution}</p>
+        </div>
+      </div>
       {isPitch ? <PitchPreview full /> : <FaultCard full />}
       <div className="stats">
         {d.metrics.map((m) => (
@@ -328,7 +343,14 @@ export function CaseStudy({ isPitch }: { isPitch: boolean }) {
       <div className="innerLayout caseBody">
         <article className="sheet">
           <span className="infoTag">Engineering notes</span>
-          <h2>{d.subtitle}</h2>
+          <h2>
+            {isPitch ? "The tiled detection pipeline" : "The job lifecycle"}
+          </h2>
+          <ol className="pipeline">
+            {brief.architecture.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ol>
           {d.sections.map((s) => (
             <section key={s.title}>
               <h3>{s.title}</h3>
