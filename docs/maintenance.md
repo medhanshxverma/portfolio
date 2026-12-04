@@ -1,0 +1,11 @@
+# Keeping the portfolio current
+
+1. Update education, internship summaries, public links, award wording and context for skills in content/profile.json. Confirm dates and individual contributions with a primary source. Keep the public copy selective.
+2. Add a published article under content/notes with the existing Markdown front matter and a short synopsis. Update the matching search entry in profile.json. The unit suite checks that both agree. Keep unpublished drafts outside this repository.
+3. Update project metrics in content/pitch.json or content/fault.json together with the matching source ledger. Preserve the experiment conditions, data licenses and source commit. The homepage reads the same structured project records as the case studies.
+4. For a new PitchVision recording, update the derived frame array, frame rate, duration bounds, server-rendered starting frame and source notes together. For a new Faultline recording, update the ordered events, branch states, timestamps and associated tests. Verify every step against the original experiment.
+5. To refresh the public PDF, install ReportLab in a Python environment, run `python3 scripts/build_public_resume.py`, render the result and check all text and links. Only the generated public edition belongs under public/resume.
+6. To regenerate the sharing card, run `node scripts/social.mjs` after installing headless Chromium. Preview images at 1200 × 630. Capture site screenshots from a production export after font loading.
+7. Run lint, strict type checking, unit tests, the production build and the browser suite before pushing. The workflow publishes the tested export from main. GitHub Pages deployment history provides the build and release records.
+
+Public contact currently goes through LinkedIn and GitHub. Add an email or photograph only after the owner approves that item for publication. Dependent code and media retain their separate terms.
