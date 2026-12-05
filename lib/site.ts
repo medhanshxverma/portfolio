@@ -35,6 +35,11 @@ export const routes = [
       "A recorded worker failure and PostgreSQL lease recovery experiment.",
   },
   {
+    path: "/research/superposition/",
+    title: "Superposition",
+    description: "Identifiability, quantum measurement and held-out forecasts of financial direction.",
+  },
+  {
     path: "/experience/",
     title: "Experience",
     description: "Applied research, analytics and software internships.",

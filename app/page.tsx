@@ -1,3 +1,4 @@
+import SuperpositionCard from "@/components/SuperpositionCard";
 import OrderFlowCard from "@/components/OrderFlowCard";
 import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
@@ -35,6 +36,7 @@ export default function Home() {
         <FaultCard />
       </div>
       <OrderFlowCard />
+      <SuperpositionCard />
       <Playground />
       <Desk />
       <div className="homeFoot">

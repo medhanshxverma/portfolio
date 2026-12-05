@@ -1,3 +1,4 @@
+import SuperpositionCaseStudy from "@/components/SuperpositionCaseStudy";
 import { notFound } from "next/navigation";
 import { origin, routes } from "@/lib/site";
 import {
@@ -45,6 +46,8 @@ export default async function Page({ params }: Props) {
       return <CaseStudy isPitch={false} />;
     case "experience":
       return <Experience />;
+    case "research/superposition":
+      return <SuperpositionCaseStudy />;
     case "research":
       return <Research />;
     case "notes":

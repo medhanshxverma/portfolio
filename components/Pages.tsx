@@ -1,3 +1,4 @@
+import SuperpositionCard from "@/components/SuperpositionCard";
 import OrderFlowCard from "@/components/OrderFlowCard";
 import briefs from "@/content/case-briefs.json";
 import Image from "next/image";
@@ -191,6 +192,7 @@ export function Research() {
         desc="How can a model help interpret a scene, a population or a physical system?"
       />
       <WorkNav />
+      <SuperpositionCard />
       <div className="innerLayout">
         <div>
           <article className="sheet">
@@ -245,6 +247,7 @@ export function Projects() {
         <FaultCard />
       </div>
       <OrderFlowCard />
+      <SuperpositionCard />
       <div className="figGrid">
         <figure className="figure">
           <a href={url("/projects/pitchvision/")}>
