@@ -50,6 +50,13 @@ export default function SuperpositionCaseStudy() {
         changed the winner in six of 108 synthetic comparisons.
       </p>
       <p>
+        In v0.3, the audit traced an infinite training loss to rounding near a
+        pure state. Carrying both populations directly recovered the same
+        finite loss on macOS and Linux. A frozen 2025 evaluation compared the
+        instrument with classical models on 248 Treasury yield directions and
+        364 bitcoin price directions. Both adjusted intervals included zero.
+      </p>
+      <p>
         I developed the original school project and research question. The
         subsequent audit, software, experiments and working paper used
         AI-assisted development. QuTiP and Qiskit supplied independent numerical
@@ -60,8 +67,8 @@ export default function SuperpositionCaseStudy() {
         <a href={superpositionDemo + "working-paper.pdf"}>
           Read the working paper
         </a>
-        <a href={superpositionSource + "/releases/tag/v0.2.0"}>
-          v0.2 release and evidence
+        <a href={superpositionSource + "/releases/tag/v0.3.0"}>
+          v0.3 release and evidence
         </a>
       </div>
     </article>
