@@ -40,6 +40,16 @@ export default function SuperpositionCaseStudy() {
         advantage unresolved.
       </p>
       <p>
+        The v0.2 study added GBP and JPY fixings and annual US broad-equity
+        returns. A constant 50% forecast scored best on GBP. On 29 annual
+        equity targets, historical frequency beat both latent models. All
+        three adjusted intervals for the instrument–HMM difference included
+        zero on macOS. On Linux the GBP interval favored the instrument over
+        the HMM, while the fair coin still beat both. Linux reproduced the
+        mathematical result and
+        changed the winner in six of 108 synthetic comparisons.
+      </p>
+      <p>
         I developed the original school project and research question. The
         subsequent audit, software, experiments and working paper used
         AI-assisted development. QuTiP and Qiskit supplied independent numerical
@@ -50,8 +60,8 @@ export default function SuperpositionCaseStudy() {
         <a href={superpositionDemo + "working-paper.pdf"}>
           Read the working paper
         </a>
-        <a href={superpositionSource + "/releases/tag/v0.1.0"}>
-          Verified release
+        <a href={superpositionSource + "/releases/tag/v0.2.0"}>
+          v0.2 release and evidence
         </a>
       </div>
     </article>
