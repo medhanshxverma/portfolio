@@ -57,6 +57,14 @@ export default function SuperpositionCaseStudy() {
         364 bitcoin price directions. Both adjusted intervals included zero.
       </p>
       <p>
+        The v0.4 audit compared the probability of every eight-sign sequence.
+        On the strong synthetic instrument, increasing the classical model
+        from two hidden states to four reduced total variation error from
+        0.295 to 0.036. In the separate frozen test of 180 ETH directions, a
+        fixed 50% forecast beat every fitted model. The planned daily equity
+        source was unavailable.
+      </p>
+      <p>
         I developed the original school project and research question. The
         subsequent audit, software, experiments and working paper used
         AI-assisted development. QuTiP and Qiskit supplied independent numerical
@@ -67,8 +75,8 @@ export default function SuperpositionCaseStudy() {
         <a href={superpositionDemo + "working-paper.pdf"}>
           Read the working paper
         </a>
-        <a href={superpositionSource + "/releases/tag/v0.3.0"}>
-          v0.3 release and evidence
+        <a href={superpositionSource + "/releases/tag/v0.4.0"}>
+          v0.4 release and evidence
         </a>
       </div>
     </article>
