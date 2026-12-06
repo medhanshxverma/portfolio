@@ -57,7 +57,7 @@ export default function SuperpositionCaseStudy() {
         364 bitcoin price directions. Both adjusted intervals included zero.
       </p>
       <p>
-        The v0.4 audit compared the probability of every eight-sign sequence.
+        The v0.4 audit used a QR square-root filter to recover a finite likelihood while preserving exactly impossible outcomes. It compared the probability of every eight-sign sequence.
         On the strong synthetic instrument, increasing the classical model
         from two hidden states to four reduced total variation error from
         0.295 to 0.036. In the separate frozen test of 180 ETH directions, a
@@ -73,11 +73,13 @@ export default function SuperpositionCaseStudy() {
       <div className="linkRow">
         <a href={superpositionDemo + "#split"}>Run the Split Experiment</a>
         <a href={superpositionDemo + "working-paper.pdf"}>
-          Read the working paper
+          Read the 27-page working paper
         </a>
         <a href={superpositionSource + "/releases/tag/v0.4.0"}>
-          v0.4 release and evidence
+          v0.4.0 release and evidence
         </a>
+        <a href={superpositionSource + "/blob/v0.4.0/docs/REPLICATION-V04.md"}>Replication guide</a>
+        <a href={superpositionSource}>Source repository</a>
       </div>
     </article>
   );

@@ -21,7 +21,7 @@ export const routes = [
     path: "/projects/",
     title: "Selected work",
     description:
-      "Two engineering projects in computer vision and distributed systems.",
+      "Four projects in computer vision, distributed systems, market simulation and quantum-inspired modeling.",
   },
   {
     path: "/projects/pitchvision/",
@@ -33,6 +33,11 @@ export const routes = [
     title: "Faultline",
     description:
       "A recorded worker failure and PostgreSQL lease recovery experiment.",
+  },
+  {
+    path: "/projects/orderflow/",
+    title: "OrderFlow",
+    description: "Agent-driven markets, price-time matching and reproducible auction experiments.",
   },
   {
     path: "/research/superposition/",

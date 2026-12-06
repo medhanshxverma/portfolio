@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s · Medhansh Verma",
   },
   description:
-    "Computer science, economics and cricket. Explore Medhansh Verma’s engineering projects and research at UVA and George Mason.",
+    "Computer science, economics and cricket. Explore Medhansh Verma’s engineering projects, TJ Quantum Lab research and internship experience.",
   icons: { icon: url("/favicon.svg") },
   openGraph: {
     type: "website",

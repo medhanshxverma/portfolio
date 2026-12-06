@@ -1,10 +1,10 @@
 {
   "name": "Medhansh Verma",
-  "intro": "I study computer science and economics at UVA. I build software, explore AI, and spend a fair amount of time thinking about cricket.",
+  "intro": "I study computer science at UVA with a minor in economics. My projects explore how software tracks a footballer, recovers a failed job, matches a trade, or tests a model of financial markets. Away from the keyboard, I play cricket and help organize Cricket for Cure.",
   "github": "https://github.com/medhanshxverma",
   "linkedin": "https://www.linkedin.com/in/medhansh-verma-8b58622a7",
   "medium": "https://medium.com/@medhanshv35",
-  "resume": "/resume/medhansh-verma.pdf?v=1e693ba0",
+  "resume": "/resume/medhansh-verma.pdf?v=38bc375c",
   "education": [
     {"name":"University of Virginia","degree":"B.S. in Computer Science, Economics minor","period":"Expected May 2029","detail":"Charlottesville, Virginia"},
     {"name":"Thomas Jefferson High School for Science and Technology","degree":"Jefferson Diploma","period":"August 2022 – June 2026","detail":"Quantum Information and Optics Lab"}
@@ -26,15 +26,13 @@
   ],
   "awards":["USACO Gold Division","Third Place, MIT Informatics Tournament","AP Scholar with Distinction","National German Honor Society"],
   "skills":[
-    {"name":"Python & OpenCV","context":"Object detection at George Mason and football tracking in PitchVision."},
-    {"name":"Raspberry Pi","context":"Edge deployment for vehicle and bicycle research at George Mason."},
-    {"name":"Azure AI","context":"Recommendation workflows at the Mason Living Innovation Lab."},
-    {"name":"Power BI & DAX","context":"Workforce wellness dashboards at Five to Flow and financial indicators at Plateau."},
-    {"name":"SQL","context":"Financial and government contracting datasets at Plateau."},
-    {"name":"React & JavaScript","context":"Figma-to-web interface development at Plateau."},
-    {"name":"Swift & ARKit","context":"Interactive classroom models in the ARCLE team project."},
-    {"name":"Go & PostgreSQL","context":"Worker leases and transactional commits in the AI-assisted Faultline lab."},
-    {"name":"YOLOv8","context":"Person detection in PitchVision’s football footage."}
+    {"name":"Programming","context":"Python and SQL for financial and contract analysis at Plateau. Java in earlier programming work."},
+    {"name":"AI and computer vision","context":"Python, OpenCV and Raspberry Pi for vehicle research at George Mason. The AI-assisted PitchVision reconstruction uses YOLOv8 and ByteTrack."},
+    {"name":"Data analytics","context":"Econometrics and Power BI for workplace wellness at Five to Flow. Power BI and DAX for financial indicators at Plateau."},
+    {"name":"Backend and systems","context":"The AI-assisted Faultline lab uses Go and PostgreSQL for leases and fenced commits. OrderFlow runs a C++20 matcher in WebAssembly."},
+    {"name":"Scientific computing","context":"My original TJ Quantum Lab notebook modeled daily return directions. The AI-assisted extension uses NumPy and SciPy to test identifiability, filtering and classical alternatives."},
+    {"name":"Frontend and visualization","context":"React and JavaScript for a product-usage application at Plateau. SwiftUI and ARKit for classroom models in the ARCLE team project."},
+    {"name":"Development tools and services","context":"Git for version control. Azure AI for a recommendation workflow at the Mason Living Innovation Lab."}
   ],
   "notes":[
     {"title":"I Didn’t Realize How Much Data I Was Sharing","date":"2026-02-03","url":"https://medium.com/@medhanshv35/i-didnt-realize-how-much-data-i-was-sharing-1081f58e8bba","summary":"How a single search can follow someone from a conversation to an ad.","tag":"Data privacy"},

@@ -189,7 +189,7 @@ export function Research() {
       <Intro
         kicker="Work / Research"
         title="Research."
-        desc="How can a model help interpret a scene, a population or a physical system?"
+        desc="Research from TJ Quantum Lab and George Mason, with earlier team projects in water quality, ecological modeling and augmented reality."
       />
       <WorkNav />
       <SuperpositionCard />
@@ -239,7 +239,7 @@ export function Projects() {
       <Intro
         kicker="Work"
         title="Selected work."
-        desc="A football Film Room, a distributed job lab and an electronic exchange. Explore working demonstrations, engineering decisions, measurements and source code."
+        desc="Follow a footballer, replay a worker failure, run a market auction or compare quantum-inspired forecasts with classical models. Each study links the interactive demo to its evidence."
       />
       <WorkNav />
       <div className="workCards">
@@ -276,6 +276,33 @@ export function Projects() {
           <figcaption>{fault.image.caption}</figcaption>
         </figure>
       </div>
+    </>
+  );
+}
+export function OrderFlowCaseStudy() {
+  const source = "https://github.com/medhanshxverma/orderflow";
+  const release = source + "/blob/v0.3.0/";
+  return (
+    <>
+      <Intro kicker="Engineering case study" title="OrderFlow." desc="What determines which order fills first when simulated traders reach a venue at different times?" />
+      <WorkNav />
+      <article className="sheet">
+        <h2>From an agent decision to a fill</h2>
+        <p>Ten default participants trade one synthetic instrument across three venues. A seeded scheduler delivers their messages with simulated latency. Each continuous book runs a C++20 price-time matcher compiled to WebAssembly. A browser worker processes events while the interface lets you follow a fill back to its orders.</p>
+        <p>Opening and closing auctions pool orders before choosing a clearing price. Holding the initial conditions and random seed fixed lets the same session be replayed and execution policies compared.</p>
+        <h2>How the matcher was checked</h2>
+        <p>A scan-based reference and two queue implementations agreed after each of one million randomized commands. In a separate auction experiment, 12,960 small-book allocations checked clearing price, quantity and fill order.</p>
+        <p>In five native continuous trials with 8,192 resting orders, the median was 7.85 million commands per second. Each trial alternated cancellations and placements for 262,144 commands. This measures the in-process matcher and driver. Network transport, disk commits and browser rendering fall outside the timing boundary.</p>
+        <h2>Project direction</h2>
+        <p>I defined the research questions, workspaces and interactions. Codex implemented the simulator and ran the experiments. The public demo runs on synthetic orders and simulated fills.</p>
+        <div className="linkRow">
+          <a href="https://medhanshxverma.github.io/orderflow/">Run Market Theatre</a>
+          <a href={source}>Source repository</a>
+          <a href={release + "docs/ORBIT.md"}>Orbit engineering study</a>
+          <a href={release + "docs/CONTINUOUS.md"}>Native trial conditions</a>
+          <a href={release + "docs/ORBIT_ACCEPTANCE.md"}>Experiment evidence</a>
+        </div>
+      </article>
     </>
   );
 }
@@ -486,14 +513,17 @@ export function Resume() {
         <h3>
           <a href={url("/projects/pitchvision/")}>PitchVision</a>
         </h3>
-        <p>{pitch.summary}</p>
+        <p>I specified the reconstruction of my earlier football tracker. Codex built the Python, OpenCV, YOLOv8 and ByteTrack pipeline. On one labeled 30-second window, tiling raised recall from 5.5% to 41.8% and identity switches from 2 to 54.</p>
         <h3>
           <a href={url("/projects/faultline/")}>Faultline</a>
         </h3>
         <p>
-          A Go and PostgreSQL reliability lab with recorded worker failures and
-          fenced result commits.
+          I specified the failure and integrity requirements for this Go and PostgreSQL lab. Codex implemented the leases, retries and fenced result commits. Ten single-host failure scenarios produced zero duplicate committed results.
         </p>
+        <h3><a href={url("/projects/orderflow/")}>OrderFlow</a></h3>
+        <p>I directed an agent-driven, three-venue market simulator with auctions and a C++20 matcher compiled to WebAssembly. Codex implemented it and tested the matcher against an independent reference on one million randomized commands.</p>
+        <h3><a href={url("/research/superposition/")}>Superposition</a></h3>
+        <p>My original TJ Quantum Lab model studied daily market direction. The AI-assisted follow-up reconstructed the matrix of 5,340 SPY transitions, tested square-root filtering and compared held-out forecasts with classical models.</p>
         {p.research.map((r) => (
           <section key={r.name}>
             <h3>{r.name}</h3>

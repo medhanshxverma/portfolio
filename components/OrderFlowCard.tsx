@@ -1,3 +1,4 @@
+import { url } from "@/lib/site";
 import styles from "./OrderFlowCard.module.css";
 
 const demo = "https://medhanshxverma.github.io/orderflow/";
@@ -14,7 +15,7 @@ export default function OrderFlowCard() {
         <div className={styles.links}>
           <a href={demo}>Explore Market Theatre</a>
           <a href={source}>Source</a>
-          <a href={source + "/blob/main/docs/CASE_STUDY.md"}>Case study</a>
+          <a href={url("/projects/orderflow/")}>Case study</a>
         </div>
       </div>
       <iframe

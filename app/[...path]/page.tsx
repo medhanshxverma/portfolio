@@ -4,6 +4,7 @@ import { origin, routes } from "@/lib/site";
 import {
   About,
   Projects,
+  OrderFlowCaseStudy,
   CaseStudy,
   Experience,
   Research,
@@ -44,6 +45,8 @@ export default async function Page({ params }: Props) {
       return <CaseStudy isPitch />;
     case "projects/faultline":
       return <CaseStudy isPitch={false} />;
+    case "projects/orderflow":
+      return <OrderFlowCaseStudy />;
     case "experience":
       return <Experience />;
     case "research/superposition":

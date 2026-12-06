@@ -1,0 +1,80 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=.62in,right=.62in,top=.45in,bottom=.45in]{geometry}
+
+\usepackage[hidelinks,pdfauthor={Medhansh Verma},pdftitle={Medhansh Verma - Public Resume}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+\renewcommand{\section}[1]{\par\addvspace{7pt}{\large\scshape #1\par}\nobreak\vspace{1pt}\hrule\nobreak\vspace{3pt}}
+
+\renewenvironment{itemize}{\begin{list}{\textbullet}{\setlength{\leftmargin}{1.15em}\setlength{\topsep}{1pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}}}{\end{list}}
+\newcommand{\entry}[2]{\textbf{#1}\hfill #2\par}
+\newcommand{\project}[2]{\smallskip\href{https://medhanshxverma.github.io/#1/}{\textbf{#2}}}
+\begin{document}
+\begin{center}
+{\Huge\scshape Medhansh Verma}\\[2pt]
+\href{https://medhanshxverma.github.io/portfolio/}{Portfolio} \enspace$|$\enspace
+\href{https://github.com/medhanshxverma}{GitHub} \enspace$|$\enspace
+\href{https://www.linkedin.com/in/medhansh-verma-8b58622a7/}{LinkedIn} \enspace$|$\enspace
+\href{https://medhanshxverma.github.io/portfolio/contact/}{Contact}
+\end{center}
+\normalsize
+\section{Education}
+\entry{University of Virginia}{Expected May 2029}
+\textit{B.S. in Computer Science, Economics minor}\par
+\smallskip
+\entry{Thomas Jefferson High School for Science and Technology}{June 2026}
+\textit{Jefferson Diploma, Quantum Information and Optics Lab}\par
+\section{Experience}
+\entry{AI Research Intern \& Team Lead}{Apr. 2024 -- Aug. 2025}
+\textit{George Mason University, Mason Living Innovation Lab \& Tyrula LLC}
+\begin{itemize}
+\item Built and evaluated Python and OpenCV detectors for autonomous vehicles and a self-driving bicycle. Deployed models on Raspberry Pi for edge inference.
+\item Developed an FDA policy helpdesk agent that used sentiment to prioritize requests and designed an Azure recommender with controls for sensitive student data.
+\end{itemize}
+\smallskip
+\entry{Data Science Intern}{June -- Sept. 2025}
+\textit{Five to Flow}
+\begin{itemize}
+\item Analyzed workplace wellness and burnout across 30+ countries using econometric models. Built Power BI dashboards and wrote a white paper on resource allocation.
+\end{itemize}
+\smallskip
+\entry{GovTech Metrics \& Finance Intern}{June -- Aug. 2024}
+\textit{Plateau Software Inc.}
+\begin{itemize}
+\item Used Python, SQL and DAX to analyze financial and federal-contract data. Built reusable indicators in Power BI and translated Figma designs into a React application for tracking product usage.
+\end{itemize}
+\section{Selected Projects}
+I defined the project requirements. Codex implemented the engineering labs and ran the reported experiments.
+\par
+\project{orderflow}{OrderFlow} $|$ \textit{C++20, WebAssembly}
+\begin{itemize}
+\item Directed an agent-driven market simulation with three venues and opening and closing auctions. An independent reference matcher agreed on all one million randomized commands.
+\end{itemize}
+\project{faultline}{Faultline} $|$ \textit{Go, PostgreSQL}
+\begin{itemize}
+\item Specified leases, fencing tokens and retries for transactional result commits. In ten single-host failure scenarios, 297 accepted jobs ended in 287 successes and ten expected dead letters. Retries produced zero duplicate committed results.
+\end{itemize}
+\project{pitchvision}{PitchVision} $|$ \textit{Python, OpenCV, YOLOv8, ByteTrack}
+\begin{itemize}
+\item Directed a reconstruction of my earlier football tracker. On one 30-second TeamTrack window, tiled inference raised recall from 5.5\% to 41.8\% and increased identity switches from 2 to 54.
+\end{itemize}
+\project{superposition}{Superposition} $|$ \textit{Quantum modeling, numerical filtering}
+\begin{itemize}
+\item Developed the original model at TJ Quantum Lab. The AI-assisted extension reconstructed the matrix of 5,340 SPY transitions, identified unobservable dephasing and tested a square-root filter. On 180 held-out ETH directions, a flat 50\% forecast beat all fitted models.
+\end{itemize}
+\section{Leadership \& Honors}
+\textbf{HackTJ, Lead Organizer \& Sponsorship Head.} Secured \$30K+ in sponsorships for a 1,000+ student hackathon.\par
+\textbf{Cricket for Cure, Youth Volunteer Lead \& Captain.} Coordinated 100+ volunteers for events that helped raise \$77K+ for Alzheimer's research and awareness.\par
+\textbf{TJ Forensic Science Society, President.} Led 30+ students in investigations and digital forensics.\par
+\textbf{Honors.} USACO Gold Division, 3rd place at the MIT Informatics Tournament, AP Scholar with Distinction.\par
+\smallskip
+\textbf{Research and writing.} Co-authored a HiMCM study of dandelion spread using reaction--diffusion equations. Write about sport and technology in \href{https://medium.com/@medhanshv35}{\textit{Cricket to Code}}.
+\end{document}

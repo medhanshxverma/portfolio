@@ -11,7 +11,7 @@ export function Hero() {
         <ScholarSeal />
         <div>
           <strong>University of Virginia</strong>
-          <span>B.S. Computer Science · Expected 2029</span>
+          <span>B.S. Computer Science · Expected May 2029</span>
         </div>
       </div>
       <div className="hello">
@@ -20,12 +20,7 @@ export function Hero() {
           <br />
           <em>Medhansh.</em>
         </h1>
-        <p>
-          I study computer science with an economics minor at UVA. My projects
-          follow footballers through match footage and jobs through worker
-          crashes. On the cricket pitch, I play and help organize Cricket for
-          Cure.
-        </p>
+        <p>{p.intro}</p>
       </div>
       <div className={"heroStamp" + (portrait ? " portrait" : "")}>
         {portrait ? (

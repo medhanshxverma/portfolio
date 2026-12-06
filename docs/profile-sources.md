@@ -1,6 +1,6 @@
 # Profile and writing sources
 
-The owner-supplied master résumé and the portfolio brief establish the education, internship dates, volunteer roles and achievements in the public profile. The downloadable PDF is the unmodified file selected by the owner for public distribution.
+The owner-supplied master résumé and the portfolio brief establish the education, internship dates, volunteer roles and achievements in the public profile. The public PDF is compiled from the separate public LaTeX source in this repository. The private application résumé supplies experience and leadership details.
 
 - The master lists expected graduation in 2029. The owner supplied May 2029 and the Economics minor. The degree is in progress.
 - The master supports the George Mason role, organizational partners, research topics and dates. The owner identifies the internship as unpaid. Five to Flow and Plateau dates overlap the research internship.
