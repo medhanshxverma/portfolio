@@ -71,7 +71,7 @@ test("mobile navigation, theme and public résumé download", async ({
   expect(file.suggestedFilename()).toBe("medhansh-verma.pdf");
   const bytes = await readFile((await file.path())!);
   expect(createHash("sha256").update(bytes).digest("hex")).toBe(
-    "38bc375c9328afdfffb836e42168a6ab068f094cf26edc62d12b5f15b6039f6a",
+    "5a851dba0e9d6f3cfa2784decc6fdb4b552d32f82a674a837dc74144cdaad790",
   );
 });
 test("palette finds articles, handles empty results and restores focus", async ({
